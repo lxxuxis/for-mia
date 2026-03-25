@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mia 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #ffe6eb, #fff);
+  text-align: center;
+}
+
+/* 🌹 Flower */
+#flower {
+  width: 220px;
+  margin-top: 60px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* 💌 3D Envelope */
+.envelope {
+  width: 200px;
+  height: 120px;
+  position: relative;
+  margin: 40px auto;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.body {
+  width: 100%;
+  height: 100%;
+  background: #ffccd5;
+  border-radius: 5px;
+  position: absolute;
+}
+
+.flap {
+  width: 100%;
+  height: 100%;
+  background: #ff8fa3;
+  position: absolute;
+  top: 0;
+  transform-origin: top;
+  transition: transform 0.8s;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* ✉️ Letter */
+#letter {
+  display: none;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-content {
+  text-align: left;
+  line-height: 1.8;
+  color: #444;
+}
+
+h2 {
+  text-align: center;
+  color: #ff4d6d;
+}
+
+.final-line {
+  text-align: center;
+  margin-top: 20px;
+  color: #ff4d6d;
+}
+
+/* Buttons */
+.buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #ccc;
+  position: relative;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Hi </h2>
+
+<!-- 🌹 Flower -->
+<img id="flower" src="rose.png">
+
+<!-- 💌 Envelope -->
+<div class="envelope" onclick="openEnvelope()">
+  <div class="flap"></div>
+  <div class="body"></div>
+</div>
+
+<!-- ✉️ Letter -->
+<div id="letter">
+  <div class="letter-content">
+
+    <h2>My Dearest, Mia </h2>
+
+    <p>I’ve been thinking about how to put this into words, and the truth is, no sentence ever feels enough when it comes to you.</p>
+
+    <p>I always thank God for blessing me with you, and I really want it to be you, to be me, to be us.</p>
+
+    <p>While growing up, I struggled to express my emotions. Then suddenly, you happened.</p>
+
+    <p>You brought a calm into my life that I didn’t even know was missing.</p>
+
+    <p>My feelings for you are real, and I’ve taken time to understand them.</p>
+
+    <p>I truly believe our story is something God has carefully written.</p>
+
+    <p>I’ll be kind to you, always. I’ll protect your trust and care for you.</p>
+
+    <p>I can’t promise perfection, but I promise I’ll always be there.</p>
+
+    <p>I want to support you and stand beside you as you grow.</p>
+
+    <p>My feelings are honest. I want to take things slow, if you’re willing.</p>
+
+    <h3 class="final-line">I would be honored to court you. </h3>
+
+    <div class="buttons">
+      <button id="yes">Yes </button>
+      <button id="no">No </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openEnvelope() {
+  document.querySelector(".envelope").classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("letter").style.display = "block";
+  }, 600);
+}
+
+// Moving No button 
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Yes button
+document.getElementById("yes").onclick = () => {
+  alert("You just made me the happiest person");
+};
+</script>
+
+</body>
+</html>
